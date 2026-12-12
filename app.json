@@ -1,23 +1,25 @@
 {
   "expo": {
-    "name": "flames-v2",
+    "name": "Love Flame",
     "slug": "flames-v2",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/icons/icon.png",
     "scheme": "flamesv2",
     "userInterfaceStyle": "automatic",
+    "backgroundColor": "#140F13",
+    "primaryColor": "#FF4787",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/icons/icon.png"
     },
     "android": {
+      "backgroundColor": "#140F13",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#140F13",
+        "foregroundImage": "./assets/icons/adaptive-icon.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.jones_j.flamesv2"
     },
     "web": {
       "output": "server",
@@ -28,15 +30,31 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/icons/splash-icon.png",
+          "imageWidth": 160,
+          "dark": {
+            "backgroundColor": "#140F13",
+            "image": "./assets/icons/splash-icon.png"
+          }
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "7ea886d3-7095-4985-a6eb-5774e61e99a4"
+      }
     }
   }
 }
