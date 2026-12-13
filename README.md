@@ -1,21 +1,89 @@
-<h1 align="center">Hi 👋, I'm jones</h1>
-<h3 align="center">UI/UX Designer & React Native Developer passionate about creating user-friendly mobile experiences.</h3>
+# ❤️ Love Flame
 
+**Love Flame** is a fun relationship and love-themed mobile application built with React Native and Expo. It brings together entertaining compatibility games, love quotes, and interactive experiences in one place.
 
-<h3 align="center">My first mobile App📱 (Flames App❤️)</h3>
+## ✨ Features
 
+- 🔥 **FLAMES** – Discover your FLAMES relationship result.
+- 👆 **Thumb Match** – Try a fun fingerprint-style matching experience.
+- 💕 **Name Match** – Explore compatibility using names.
+- 🎂 **Birthday Match** – Discover fun birthday-based matches.
+- 🔢 **Number Match** – Try a playful number compatibility experience.
+- 💌 **Love Quotes** – Discover random quotes and share them as images.
+- 👫 **Couple Quiz** – Enjoy fun questions with your partner.
+- ℹ️ **About** – Learn more about Love Flame.
 
-<div align="center">
-  <img src="https://github.com/user-attachments/assets/53a3608e-04b7-4d76-afc5-f37a372a617f" alt="Splash image" width="260" height="650" /> <img src="https://github.com/user-attachments/assets/717ad8c9-a7f8-473f-ad56-24431471d195" alt="Home page" width="260" height="650" /> <img src="https://github.com/user-attachments/assets/c55e7b40-9b55-49e4-a5f1-3140eebc2ed5" alt="home page 1" width="260" height="650" />
-</div>
+## 🛠️ Tech Stack
 
-<h3 align="center">Languages and Tools:</h3>
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- NativeWind
+- React Native Vector Icons
+- DummyJSON Quotes API
 
-<p align="center"> <a href="https://reactnative.dev/" target="_blank" rel="noreferrer"> <img src="https://reactnative.dev/img/header_logo.svg" alt="reactnative" width="40" height="40"/> </a> <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a></p>
+## 🚀 Getting Started
 
+### Prerequisites
 
-<h2 align="center">📱App design link
-  <a href="https://www.figma.com/community/file/1523330784965191772/flames-app" align="center">(Figma Design❤️)
-  </a></h2>
+- Node.js
+- npm
+- Expo Go app or an Android development environment
 
-  <h3 align="center">Please check my releases and download a zip file extract to install my app</h3>
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/jones2006/Flames-app-mobile-app-.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd Flames-app-mobile-app-
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npx expo start
+   ```
+
+5. Scan the QR code using Expo Go to run the application.
+
+## 🎨 UI & Theme
+
+Love Flame includes:
+
+- Clean and simple mobile interface.
+- Light and Dark theme support.
+- Pink-themed visual design.
+- Interactive buttons and animations.
+
+## 📸 Screenshots
+
+_Add your application screenshots here._
+
+## 📌 Note
+
+Love Flame provides entertainment-based relationship games and compatibility experiences. Results are intended for fun and should not be considered scientific or factual relationship assessments.
+
+## 👨‍💻 Developer
+
+**Jones J**
+
+- Portfolio: https://jones06.in
+- GitHub: https://github.com/jones2006
+- LinkedIn: https://linkedin.com/in/jones-j06
+
+---
+
+Made with ❤️ by Jones | Love Flame.
