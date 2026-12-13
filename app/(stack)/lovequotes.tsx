@@ -12,19 +12,15 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ViewShot from "react-native-view-shot";
-import colors from "../../types/color";
 import { useAppTheme } from "../../types/theme";
 
 type Quote = {
   id: number;
   quote: string;
   author: string;
-  tags?: string[];
 };
 
-const API_URL =
-  // "https://quoteslate.vercel.app/api/quotes/random?tags=love&count=10";
-  "https://api.realinspire.live/v1/quotes/random";
+const API_URL = "https://dummyjson.com/quotes/random";
 
 export default function LoveQuotesScreen() {
   const router = useRouter();
@@ -32,18 +28,19 @@ export default function LoveQuotesScreen() {
 
   const viewShotRef = useRef<any>(null);
 
-  const [quotes, setQuotes] = useState<Quote[]>([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentQuote, setCurrentQuote] = useState<Quote | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
 
-  const bg = isDark ? colors.Darkbg : "#FFF8FA";
-  const card = isDark ? "#211820" : "#FFFFFF";
-  const text = isDark ? "#FFFFFF" : "#292329";
-  const muted = isDark ? "#B9AAB2" : "#8D7D85";
-  const border = isDark ? "#382832" : "#F2DCE4";
+  // Theme Colors
+  const bg = isDark ? "bg-[#140F13]" : "bg-[#FFF8FA]";
+  const card = isDark ? "bg-[#211820]" : "bg-white";
+  const text = isDark ? "text-white" : "text-[#292329]";
+  const muted = isDark ? "text-[#B9AAB2]" : "text-[#8D7D85]";
+  const border = isDark ? "border-[#382832]" : "border-[#F2DCE4]";
 
+  // Fetch One Random Quote
   const fetchQuotes = useCallback(async () => {
     setLoading(true);
     setError(false);
@@ -61,49 +58,46 @@ export default function LoveQuotesScreen() {
       });
 
       if (!response.ok) {
-        throw new Error("Unable to fetch quotes");
+        throw new Error(`API Error: ${response.status}`);
       }
 
       const data = await response.json();
 
-      if (!Array.isArray(data) || data.length === 0) {
-        throw new Error("No quotes available");
+      if (!data.quote) {
+        throw new Error("No quote available");
       }
 
-      setQuotes(data);
-      setCurrentIndex(0);
+      const newQuote: Quote = {
+        id: data.id,
+        quote: data.quote,
+        author: data.author || "Unknown",
+      };
+
+      setCurrentQuote(newQuote);
       setError(false);
     } catch (err) {
       console.log("Quote API error:", err);
       setError(true);
-      setQuotes([]);
+      setCurrentQuote(null);
     } finally {
       clearTimeout(timeout);
       setLoading(false);
     }
   }, []);
 
+  // Initial API Request
   useEffect(() => {
     fetchQuotes();
   }, [fetchQuotes]);
 
-  const currentQuote = quotes[currentIndex];
-
+  // New Quote
   const nextQuote = () => {
-    if (currentIndex < quotes.length - 1) {
-      setCurrentIndex((previous) => previous + 1);
-    } else {
+    if (!loading) {
       fetchQuotes();
     }
   };
 
-  const previousQuote = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex((previous) => previous - 1);
-    }
-  };
-
-  // Share Quote as PNG Image
+  // Share Quote as PNG
   const shareQuote = async () => {
     if (!currentQuote || isSharing) return;
 
@@ -134,6 +128,7 @@ export default function LoveQuotesScreen() {
       });
     } catch (err) {
       console.log("Quote Image Share Error:", err);
+
       Alert.alert(
         "Share Failed",
         "Unable to share your quote. Please try again.",
@@ -144,82 +139,46 @@ export default function LoveQuotesScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: bg }}>
+    <SafeAreaView className={`flex-1 ${bg}`}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          padding: 20,
-          paddingBottom: 35,
-          flexGrow: 1,
-        }}
+        contentContainerClassName="flex-grow px-5 pt-5 pb-9"
       >
         {/* Header */}
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginBottom: 30,
-          }}
-        >
+        <View className="mb-[30px] flex-row items-center justify-between">
           <TouchableOpacity
             onPress={() => router.back()}
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: 14,
-              backgroundColor: card,
-              borderWidth: 1,
-              borderColor: border,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
+            activeOpacity={0.8}
+            className={`h-11 w-11 items-center justify-center rounded-2xl border ${card} ${border}`}
           >
-            <Ionicons name="arrow-back" size={22} color={text} />
+            <Ionicons
+              name="arrow-back"
+              size={22}
+              color={isDark ? "#FFFFFF" : "#292329"}
+            />
           </TouchableOpacity>
 
-          <Text style={{ color: text, fontSize: 17, fontWeight: "700" }}>
-            Love Quotes
-          </Text>
+          <Text className={`text-[17px] font-bold ${text}`}>Love Quotes</Text>
 
-          <View style={{ width: 44 }} />
+          <View className="h-11 w-11" />
         </View>
 
         {/* Hero */}
-        <View style={{ alignItems: "center", marginBottom: 30 }}>
+        <View className="mb-[30px] items-center">
           <View
-            style={{
-              width: 110,
-              height: 110,
-              borderRadius: 35,
-              backgroundColor: isDark ? "#38202D" : "#FFE4ED",
-              alignItems: "center",
-              justifyContent: "center",
-              marginBottom: 18,
-            }}
+            className={`mb-[18px] h-[110px] w-[110px] items-center justify-center rounded-[35px] ${
+              isDark ? "bg-[#38202D]" : "bg-[#FFE4ED]"
+            }`}
           >
-            <Text style={{ fontSize: 55 }}>💌</Text>
+            <Text className="text-[55px]">💌</Text>
           </View>
 
-          <Text
-            style={{
-              color: text,
-              fontSize: 26,
-              fontWeight: "800",
-              textAlign: "center",
-            }}
-          >
+          <Text className={`text-center text-[26px] font-extrabold ${text}`}>
             Words of Love
           </Text>
 
           <Text
-            style={{
-              color: muted,
-              fontSize: 14,
-              textAlign: "center",
-              marginTop: 9,
-              lineHeight: 22,
-            }}
+            className={`mt-[9px] text-center text-sm leading-[22px] ${muted}`}
           >
             A little love in every word.{"\n"}
             Discover beautiful quotes every day.
@@ -228,23 +187,10 @@ export default function LoveQuotesScreen() {
 
         {/* Loading */}
         {loading && (
-          <View
-            style={{
-              flex: 1,
-              minHeight: 280,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
+          <View className="min-h-[280px] flex-1 items-center justify-center">
             <ActivityIndicator size="large" color="#FF4787" />
 
-            <Text
-              style={{
-                color: muted,
-                fontSize: 14,
-                marginTop: 16,
-              }}
-            >
+            <Text className={`mt-4 text-sm ${muted}`}>
               Finding beautiful love quotes...
             </Text>
           </View>
@@ -253,26 +199,12 @@ export default function LoveQuotesScreen() {
         {/* Error */}
         {!loading && error && (
           <View
-            style={{
-              backgroundColor: card,
-              borderRadius: 24,
-              padding: 28,
-              borderWidth: 1,
-              borderColor: border,
-              alignItems: "center",
-              marginTop: 10,
-            }}
+            className={`mt-2 items-center rounded-[24px] border p-7 ${card} ${border}`}
           >
             <View
-              style={{
-                width: 75,
-                height: 75,
-                borderRadius: 25,
-                backgroundColor: isDark ? "#38202D" : "#FFE4ED",
-                alignItems: "center",
-                justifyContent: "center",
-                marginBottom: 20,
-              }}
+              className={`mb-5 h-[75px] w-[75px] items-center justify-center rounded-[25px] ${
+                isDark ? "bg-[#38202D]" : "bg-[#FFE4ED]"
+              }`}
             >
               <Ionicons
                 name="cloud-offline-outline"
@@ -281,48 +213,24 @@ export default function LoveQuotesScreen() {
               />
             </View>
 
-            <Text
-              style={{
-                color: text,
-                fontSize: 19,
-                fontWeight: "800",
-                textAlign: "center",
-              }}
-            >
-              No Internet Connection
+            <Text className={`text-center text-[19px] font-extrabold ${text}`}>
+              Unable to Load Quotes
             </Text>
 
             <Text
-              style={{
-                color: muted,
-                fontSize: 14,
-                textAlign: "center",
-                lineHeight: 22,
-                marginTop: 10,
-              }}
+              className={`mt-2.5 text-center text-sm leading-[22px] ${muted}`}
             >
-              Please check your internet connection and try again.
+              Something went wrong. Please try again.
             </Text>
 
             <TouchableOpacity
               onPress={fetchQuotes}
               activeOpacity={0.85}
-              style={{
-                backgroundColor: "#FF4787",
-                paddingVertical: 15,
-                paddingHorizontal: 30,
-                borderRadius: 15,
-                marginTop: 24,
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 9,
-              }}
+              className="mt-6 flex-row items-center gap-2 rounded-2xl bg-[#FF4787] px-[30px] py-[15px]"
             >
               <Ionicons name="refresh" size={18} color="#FFFFFF" />
 
-              <Text style={{ color: "#FFFFFF", fontWeight: "800" }}>
-                Try Again
-              </Text>
+              <Text className="font-extrabold text-white">Try Again</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -340,29 +248,12 @@ export default function LoveQuotesScreen() {
               }}
               style={{
                 width: "100%",
-                backgroundColor: card,
-                borderRadius: 26,
               }}
             >
               <View
-                style={{
-                  backgroundColor: card,
-                  borderRadius: 26,
-                  padding: 25,
-                  minHeight: 300,
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
+                className={`min-h-[300px] items-center justify-center rounded-[26px] p-[25px] ${card}`}
               >
-                <Text
-                  style={{
-                    color: "#FF4787",
-                    fontSize: 23,
-                    fontWeight: "900",
-                    letterSpacing: 1.5,
-                    marginBottom: 25,
-                  }}
-                >
+                <Text className="mb-[25px] text-[23px] font-black tracking-[1.5px] text-[#FF4787]">
                   LOVE FLAME ❤️
                 </Text>
 
@@ -374,174 +265,68 @@ export default function LoveQuotesScreen() {
                 />
 
                 <Text
-                  style={{
-                    color: text,
-                    fontSize: 21,
-                    fontWeight: "600",
-                    textAlign: "center",
-                    lineHeight: 34,
-                  }}
+                  className={`text-center text-[21px] font-semibold leading-[34px] ${text}`}
                 >
                   "{currentQuote.quote}"
                 </Text>
 
-                <View
-                  style={{
-                    width: 45,
-                    height: 3,
-                    borderRadius: 5,
-                    backgroundColor: "#FF4787",
-                    marginTop: 25,
-                    marginBottom: 18,
-                  }}
-                />
+                <View className="mb-[18px] mt-[25px] h-[3px] w-[45px] rounded-full bg-[#FF4787]" />
 
-                <Text
-                  style={{
-                    color: muted,
-                    fontSize: 14,
-                    fontWeight: "600",
-                    textAlign: "center",
-                  }}
-                >
+                <Text className={`text-center text-sm font-semibold ${muted}`}>
                   — {currentQuote.author}
                 </Text>
 
                 <View
-                  style={{
-                    width: "100%",
-                    height: 1,
-                    backgroundColor: border,
-                    marginVertical: 22,
-                  }}
+                  className={`my-[22px] h-px w-full ${
+                    isDark ? "bg-[#382832]" : "bg-[#F2DCE4]"
+                  }`}
                 />
 
-                <Text
-                  style={{
-                    color: "#FF4787",
-                    fontSize: 12,
-                    fontWeight: "700",
-                    letterSpacing: 1,
-                  }}
-                >
+                <Text className="text-center text-xs font-bold tracking-wider text-[#FF4787]">
                   A LITTLE LOVE IN EVERY WORD ❤️
                 </Text>
 
-                <Text
-                  style={{
-                    color: muted,
-                    fontSize: 10,
-                    marginTop: 12,
-                  }}
-                >
+                <Text className={`mt-3 text-[10px] ${muted}`}>
                   Made with ❤️ using Love Flame
                 </Text>
               </View>
             </ViewShot>
 
-            {/* Quote Counter */}
-            <Text
-              style={{
-                color: muted,
-                textAlign: "center",
-                fontSize: 12,
-                marginTop: 18,
-              }}
+            {/* New Quote Button */}
+            <TouchableOpacity
+              onPress={nextQuote}
+              disabled={loading}
+              activeOpacity={0.85}
+              className="mt-[22px] h-[55px] flex-row items-center justify-center gap-2 rounded-2xl bg-[#FF4787]"
             >
-              Quote {currentIndex + 1} of {quotes.length}
-            </Text>
+              <Text className="text-[15px] font-extrabold text-white">
+                New Quote
+              </Text>
 
-            {/* Navigation */}
-            <View
-              style={{
-                flexDirection: "row",
-                gap: 12,
-                marginTop: 22,
-              }}
-            >
-              <TouchableOpacity
-                onPress={previousQuote}
-                disabled={currentIndex === 0}
-                style={{
-                  width: 55,
-                  height: 55,
-                  borderRadius: 16,
-                  borderWidth: 1,
-                  borderColor: border,
-                  backgroundColor: card,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  opacity: currentIndex === 0 ? 0.4 : 1,
-                }}
-              >
-                <Ionicons name="chevron-back" size={23} color={text} />
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                onPress={nextQuote}
-                activeOpacity={0.85}
-                style={{
-                  flex: 1,
-                  height: 55,
-                  borderRadius: 16,
-                  backgroundColor: "#FF4787",
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 9,
-                }}
-              >
-                <Text
-                  style={{
-                    color: "#FFFFFF",
-                    fontWeight: "800",
-                    fontSize: 15,
-                  }}
-                >
-                  New Quote
-                </Text>
-
-                <Ionicons name="arrow-forward" size={19} color="#FFFFFF" />
-              </TouchableOpacity>
-            </View>
+              <Ionicons name="arrow-forward" size={19} color="#FFFFFF" />
+            </TouchableOpacity>
 
             {/* Share Image */}
             <TouchableOpacity
               onPress={shareQuote}
               disabled={isSharing}
               activeOpacity={0.85}
-              style={{
-                height: 53,
-                borderRadius: 16,
-                borderWidth: 1,
-                borderColor: border,
-                backgroundColor: card,
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 9,
-                marginTop: 13,
-                opacity: isSharing ? 0.6 : 1,
-              }}
+              className={`mt-[13px] h-[53px] flex-row items-center justify-center gap-2 rounded-2xl border ${card} ${border} ${
+                isSharing ? "opacity-60" : "opacity-100"
+              }`}
             >
               <Ionicons name="share-social-outline" size={19} color="#FF4787" />
 
-              <Text style={{ color: text, fontWeight: "700" }}>
+              <Text className={`font-bold ${text}`}>
                 {isSharing ? "Preparing..." : "Share Image"}
               </Text>
             </TouchableOpacity>
           </>
         )}
 
-        <Text
-          style={{
-            color: muted,
-            fontSize: 11,
-            textAlign: "center",
-            marginTop: 28,
-          }}
-        >
-          Quotes powered by QuoteSlate API ❤️
+        {/* Footer */}
+        <Text className={`mt-7 text-center text-[11px] ${muted}`}>
+          Quotes powered by DummyJSON ❤️
         </Text>
       </ScrollView>
     </SafeAreaView>
